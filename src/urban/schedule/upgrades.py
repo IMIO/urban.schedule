@@ -114,3 +114,20 @@ def import_provision_of_security_schedule_config(context):
     else:
         logger.info("nothing to upgrade")
     logger.info("upgrade done!")
+
+
+def update_cession_provision_of_security_creation_conditions(context):
+    logger.info(
+        "starting : Update creation conditions of cession and provision of security tasks"
+    )
+    if "standard" in utils.get_configs():
+        for filename in ("cession-en-cours.json", "constitution-surete-en-cours.json"):
+            utils.import_all_config(
+                base_json_path="./profiles/config/standard",
+                handle_existing_content=utils.ExistingContent.UPDATE,
+                match_filename=filename,
+                update_keys=["creation_conditions"],
+            )
+    else:
+        logger.info("nothing to upgrade")
+    logger.info("upgrade done!")

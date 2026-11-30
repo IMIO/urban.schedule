@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 from Products.urban.interfaces import ICODT_BaseBuildLicence
+from Products.urban.interfaces import ICessionEvent
+from Products.urban.interfaces import IProvisionOfSecurity
 from Products.urban.interfaces import IIntentionToSubmitAmendedPlans
 from Products.urban.interfaces import IDepositEvent
 from datetime import datetime
@@ -38,7 +40,6 @@ class IsPloneMeetingCollegeDone(CreationCondition):
             return True if licence.get_last_college_date() else False
 
 
-
 class IsPloneMeetingCouncilDone(CreationCondition):
     def evaluate(self):
         licence = self.task_container
@@ -74,6 +75,24 @@ class DepositNumberMatch(CreationCondition):
     def evaluate(self):
         licence = self.task_container
         deposit_events = licence.getAllEvents(eventInterface=IDepositEvent)
-        deposit_events.extend(licence.getAllEvents(eventInterface=IIntentionToSubmitAmendedPlans))
+        deposit_events.extend(
+            licence.getAllEvents(eventInterface=IIntentionToSubmitAmendedPlans)
+        )
         tasks = self.task_config.get_task_instances(self.task_container)
         return len(tasks) < len(deposit_events)
+
+
+class CessionEventCreatedCreation(CreationCondition):
+    """Create the task only if a cession event exists on the licence"""
+
+    def evaluate(self):
+        licence = self.task_container
+        return licence.getLastEvent(ICessionEvent) is not None
+
+
+class ProvisionOfSecurityEventCreatedCreation(CreationCondition):
+    """Create the task only if a provision of security event exists on the licence"""
+
+    def evaluate(self):
+        licence = self.task_container
+        return licence.getLastEvent(IProvisionOfSecurity) is not None

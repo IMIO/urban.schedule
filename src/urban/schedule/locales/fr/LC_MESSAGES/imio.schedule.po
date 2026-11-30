@@ -39,6 +39,14 @@ msgid "urban.schedule.condition.provision_of_security_event_created"
 msgstr "Recevoir la notification de constitution de sûreté"
 
 #: ../conditions/configure.zcml
+msgid "urban.schedule.condition.cession_event_created_creation"
+msgstr "Évènement cession créé"
+
+#: ../conditions/configure.zcml
+msgid "urban.schedule.condition.provision_of_security_event_created_creation"
+msgstr "Évènement constitution de sûreté créé"
+
+#: ../conditions/configure.zcml
 msgid "urban.schedule.condition.release_of_security_received"
 msgstr "Recevoir la notification de libération de sûreté"
 
