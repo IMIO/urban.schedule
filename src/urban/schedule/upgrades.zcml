@@ -75,4 +75,13 @@
       profile="urban.schedule:default"
       />
 
+  <genericsetup:upgradeStep
+      title="Add creation conditions to cession and provision of security tasks"
+      description=""
+      source="1008"
+      destination="1009"
+      handler="urban.schedule.upgrades.update_cession_provision_of_security_creation_conditions"
+      profile="urban.schedule:default"
+      />
+
 </configure>

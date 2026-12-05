@@ -78,6 +78,24 @@
       i18n:attributes="name"
      />
 
+    <adapter
+      factory=".creation.CessionEventCreatedCreation"
+      provides="imio.schedule.interfaces.ICreationCondition"
+      for="Products.urban.interfaces.IGenericLicence
+           imio.schedule.content.task_config.ITaskConfig"
+      name="urban.schedule.condition.cession_event_created_creation"
+      i18n:attributes="name"
+      />
+
+    <adapter
+      factory=".creation.ProvisionOfSecurityEventCreatedCreation"
+      provides="imio.schedule.interfaces.ICreationCondition"
+      for="Products.urban.interfaces.IGenericLicence
+           imio.schedule.content.task_config.ITaskConfig"
+      name="urban.schedule.condition.provision_of_security_event_created_creation"
+      i18n:attributes="name"
+      />
+
   <!-- start date -->
 
   <adapter
