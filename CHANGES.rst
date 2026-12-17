@@ -8,6 +8,16 @@ Changelog
 
 .. towncrier release notes start
 
+1.0.5 (2026-12-17)
+------------------
+
+Bug fixes:
+
+
+- Add creation conditions to the transfer in progress and provision of security in progress tasks so they are only created when the related event exists.
+  [WBoudabous] (URB-3876)
+
+
 1.0.4 (2026-11-26)
 ------------------
 
